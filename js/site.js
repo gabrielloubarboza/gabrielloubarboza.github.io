@@ -329,3 +329,27 @@
   });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(ajustar);
 })();
+
+/* Entrada suave dos blocos ao rolar */
+(function () {
+  "use strict";
+  var raiz = document.documentElement;
+  if (!raiz.classList.contains("anima")) return;
+  window.revelarAtivo = true;
+  if (!("IntersectionObserver" in window)) { raiz.classList.remove("anima"); return; }
+  var alvos = document.querySelectorAll(".hero__grade > div > *, .hero__foto, .secao__cab, .pag-cab, .proj-cab > *, .aviso-autoria, .card, .grupo, .colab-mini, .colab, .linha__item, .linha--simples > li, .pub, .exp__t, .idiomas, .tcc__cab, .tcc__blocos > *, .contatos > li, .cvs, .bloco, .ficha, .numero, .selecao, .galeria > *, .galeria__nota, .mat, .proj-nav");
+  var observador = new IntersectionObserver(function (entradas) {
+    var novos = [];
+    entradas.forEach(function (en) { if (en.isIntersecting) novos.push(en.target); });
+    novos.sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return (ra.top - rb.top) || (ra.left - rb.left);
+    });
+    novos.forEach(function (el, i) {
+      el.style.setProperty("--atraso", Math.min(i * 0.08, 0.48).toFixed(2) + "s");
+      el.classList.add("visivel");
+      observador.unobserve(el);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+  Array.prototype.forEach.call(alvos, function (el) { observador.observe(el); });
+})();
