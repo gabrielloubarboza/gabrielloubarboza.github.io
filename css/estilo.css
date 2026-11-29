@@ -676,9 +676,9 @@ main p:not([class]), .secao__intro, .lead, .card__resumo, .pub__desc, .tcc__resu
 .sem-quebra { white-space: nowrap; }
 
 /* Entrada suave dos blocos ao rolar (classe .anima só com JS e sem preferência por movimento reduzido) */
-@keyframes surgir { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
+@keyframes surgir { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .anima :is(.hero__grade > div > *, .hero__foto, .secao__cab, .pag-cab, .proj-cab > *, .aviso-autoria, .card, .grupo, .colab-mini, .colab, .linha__item, .linha--simples > li, .pub, .exp__t, .idiomas, .tcc__cab, .tcc__blocos > *, .contatos > li, .cvs, .bloco, .ficha, .numero, .selecao, .galeria > *, .galeria__nota, .mat, .proj-nav):not(.visivel) { opacity: 0; }
-  .anima :is(.hero__grade > div > *, .hero__foto, .secao__cab, .pag-cab, .proj-cab > *, .aviso-autoria, .card, .grupo, .colab-mini, .colab, .linha__item, .linha--simples > li, .pub, .exp__t, .idiomas, .tcc__cab, .tcc__blocos > *, .contatos > li, .cvs, .bloco, .ficha, .numero, .selecao, .galeria > *, .galeria__nota, .mat, .proj-nav).visivel { animation: surgir .75s cubic-bezier(.2, .65, .25, 1) var(--atraso, 0s) both; }
+  .anima :is(.hero__grade > div > *, .hero__foto, .secao__cab, .pag-cab, .proj-cab > *, .aviso-autoria, .card, .grupo, .colab-mini, .colab, .linha__item, .linha--simples > li, .pub, .exp__t, .idiomas, .tcc__cab, .tcc__blocos > *, .contatos > li, .cvs, .bloco, .ficha, .numero, .selecao, .galeria > *, .galeria__nota, .mat, .proj-nav).visivel { animation: surgir .9s cubic-bezier(.22, .61, .36, 1) var(--atraso, 0s) both; }
 }
 @media print { .anima :is(.hero__grade > div > *, .hero__foto, .secao__cab, .pag-cab, .proj-cab > *, .aviso-autoria, .card, .grupo, .colab-mini, .colab, .linha__item, .linha--simples > li, .pub, .exp__t, .idiomas, .tcc__cab, .tcc__blocos > *, .contatos > li, .cvs, .bloco, .ficha, .numero, .selecao, .galeria > *, .galeria__nota, .mat, .proj-nav) { opacity: 1 !important; animation: none !important; } }
